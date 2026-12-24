@@ -859,6 +859,7 @@ h6 {
 
 .dest-card .label h3 {
   font-size: 1.3rem;
+  color: #fff; /* sits on a dark photo overlay in both themes */
 }
 
 .dest-card .go {
@@ -2280,10 +2281,11 @@ h6 {
 /* Hero + page-hero sit on photography in BOTH themes, so keep the scrim dark
    and the text light — dark-on-photo would fail contrast. */
 :root[data-theme='light'] .hero-scrim {
-  background: linear-gradient(180deg, rgba(10,10,11,0.55) 0%, rgba(10,10,11,0.35) 45%, var(--bg) 100%),
+  background: linear-gradient(180deg, rgba(10,10,11,0.55) 0%, rgba(10,10,11,0.35) 45%, rgba(10,10,11,0.45) 84%, var(--bg) 100%),
               linear-gradient(100deg, rgba(10,10,11,0.72) 0%, rgba(10,10,11,0.10) 60%);
 }
-:root[data-theme='light'] .page-hero .scrim { background: linear-gradient(180deg, rgba(10,10,11,0.72) 0%, var(--bg) 100%); }
+/* Hold the scrim dark behind the lead text; fade to the page only in the last strip. */
+:root[data-theme='light'] .page-hero .scrim { background: linear-gradient(180deg, rgba(10,10,11,0.72) 0%, rgba(10,10,11,0.62) 80%, var(--bg) 100%); }
 :root[data-theme='light'] .hero-content h1,
 :root[data-theme='light'] .page-hero h1 { color: #ffffff; }
 :root[data-theme='light'] .hero-content .lead,
@@ -2297,6 +2299,22 @@ h6 {
 :root[data-theme='light'] .cta-band::before { background: radial-gradient(closest-side, rgba(255,97,0,0.12), transparent 70%); }
 :root[data-theme='light'] .step-card .num { -webkit-text-stroke-color: rgba(255,97,0,0.6); }
 :root[data-theme='light'] .btn-ghost { background: rgba(10,10,11,0.02); }
+/* Over photography (header before scroll, hero buttons) light mode keeps dark-theme colors. */
+:root[data-theme='light'] .site-header:not(.scrolled),
+:root[data-theme='light'] .hero-actions {
+  --text: #f6f5f4;
+  --text-2: rgba(255, 255, 255, 0.8);
+  --line: rgba(255, 255, 255, 0.2);
+  --line-strong: rgba(255, 255, 255, 0.32);
+}
+:root[data-theme='light'] .hero-actions .btn-ghost { background: rgba(255, 255, 255, 0.06); }
+.logo-on-light { display: none; }
+:root[data-theme='light'] .site-header.scrolled .logo-on-dark,
+:root[data-theme='light'] .mobile-menu .logo-on-dark,
+:root[data-theme='light'] .site-footer .logo-on-dark { display: none; }
+:root[data-theme='light'] .site-header.scrolled .logo-on-light,
+:root[data-theme='light'] .mobile-menu .logo-on-light,
+:root[data-theme='light'] .site-footer .logo-on-light { display: block; }
 :root[data-theme='light'] .qd-services li.inc { color: #15803d; border-color: rgba(34,197,94,0.4); background: rgba(34,197,94,0.09); }
 :root[data-theme='light'] .sys-pill.ok { color: #15803d; }
 :root[data-theme='light'] .team-badge.role-moderator { color: #1d4ed8; }

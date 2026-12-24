@@ -7,7 +7,7 @@ export default function Footer() {
       <div className="container">
         <div className="footer-grid">
           <div className="footer-brand">
-            <Link to="/"><img src="/assets/img/footer-logo.png" alt="FlyUp Line" /></Link>
+            <Link to="/"><img className="logo-on-dark" src="/assets/img/footer-logo.png" alt="FlyUp Line" /><img className="logo-on-light" src="/assets/img/footer-logo-dark.png" alt="FlyUp Line" /></Link>
             <p>Fast booking, low prices, happy journeys. Your personal travel team for hand-picked flight options worldwide.</p>
             <Link to="/flight-booking" className="btn btn-primary">Request a Flight Quote</Link>
           </div>

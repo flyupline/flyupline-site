@@ -38,7 +38,8 @@ export default function Header() {
       <header className={`site-header${scrolled ? ' scrolled' : ''}`}>
         <div className="container inner">
           <Link to="/" className="logo" aria-label="FlyUp Line — home">
-            <img src="/assets/img/logo2.png" alt="FlyUp Line" />
+            <img className="logo-on-dark" src="/assets/img/logo2.png" alt="FlyUp Line" />
+            <img className="logo-on-light" src="/assets/img/logo2-dark.png" alt="FlyUp Line" />
           </Link>
           <nav className="site-nav" aria-label="Main">
             {navItems.map(({ to, label }) => (
@@ -59,7 +60,8 @@ export default function Header() {
 
       <div className={`mobile-menu${open ? ' open' : ''}`} aria-hidden={!open}>
         <div className="top">
-          <img src="/assets/img/logo2.png" alt="FlyUp Line" />
+          <img className="logo-on-dark" src="/assets/img/logo2.png" alt="FlyUp Line" />
+          <img className="logo-on-light" src="/assets/img/logo2-dark.png" alt="FlyUp Line" />
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
             <ThemeToggle />
             <button className="menu-btn" aria-label="Close menu" onClick={() => setOpen(false)}>
