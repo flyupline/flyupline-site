@@ -27,7 +27,7 @@
   /* Type */
   --font-head: 'Rubik', sans-serif;
   --font-body: 'Jost', sans-serif;
-  --font-accent: 'Satisfy', cursive;
+  --font-accent: 'Jost', system-ui, sans-serif;
 
   /* Shape & motion */
   --radius-sm: 10px;
@@ -153,8 +153,10 @@ h6 {
 .eyebrow {
   font-family: var(--font-accent);
   color: var(--brand-2);
-  font-size: 1.35rem;
-  letter-spacing: 0.02em;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   display: inline-block;
   margin-bottom: 14px;
 }

@@ -23,7 +23,7 @@ export function applyTheme(theme) {
   const t = theme === 'light' ? 'light' : 'dark'
   document.documentElement.setAttribute('data-theme', t)
   const meta = document.querySelector('meta[name="theme-color"]')
-  if (meta) meta.setAttribute('content', t === 'light' ? '#f6f6f7' : '#0a0a0b')
+  if (meta) meta.setAttribute('content', t === 'light' ? '#EEF4FB' : '#0A1220')
   return t
 }
 

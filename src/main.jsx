@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import './styles/theme.css'
 import './styles/admin.css'
+import './styles/site.css'
 import App from './App.jsx'
 import { initTheme } from './lib/theme.js'
 

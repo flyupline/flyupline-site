@@ -20,21 +20,22 @@ const fmtLong = (isoStr) => {
   return `${MONTHS[Number(m) - 1]} ${Number(d)}, ${y}`
 }
 
-export function DateRangeField({ name, label = 'Dates', placeholder = 'Select dates', required = true, defaultToWeek = true }) {
+export function DateRangeField({ name, label = 'Dates', placeholder = 'Select dates', required = true, defaultToWeek = true, initialStart = '', initialEnd = '' }) {
   const defaults = useMemo(() => {
+    if (initialStart) return { start: initialStart, end: initialEnd }
     if (!defaultToWeek) return { start: '', end: '' }
     const today = new Date()
     const week = new Date()
     week.setDate(week.getDate() + 7)
     return { start: toISO(today), end: toISO(week) }
-  }, [defaultToWeek])
+  }, [defaultToWeek, initialStart, initialEnd])
 
   const [start, setStart] = useState(defaults.start)
   const [end, setEnd] = useState(defaults.end)
   const { open, close, wrapProps, triggerProps } = usePopover()
   const id = useId()
 
-  const display = start && end ? `${fmtShort(start)} — ${fmtShort(end)}, ${end.split('-')[0]}` : ''
+  const display = start && end ? `${fmtShort(start)} - ${fmtShort(end)}, ${end.split('-')[0]}` : ''
 
   return (
     <div className="field field-icon" {...wrapProps}>
@@ -48,6 +49,8 @@ export function DateRangeField({ name, label = 'Dates', placeholder = 'Select da
         placeholder={placeholder}
         required={required}
         value={display}
+        data-start={start}
+        data-end={end}
         style={{ cursor: 'pointer' }}
       />
       {open && (
@@ -69,8 +72,8 @@ export function DateRangeField({ name, label = 'Dates', placeholder = 'Select da
   )
 }
 
-export function SingleDateField({ name, label = 'Date', placeholder = 'Select date', required = true }) {
-  const [date, setDate] = useState('')
+export function SingleDateField({ name, label = 'Date', placeholder = 'Select date', required = true, initial = '' }) {
+  const [date, setDate] = useState(initial)
   const { open, close, wrapProps, triggerProps } = usePopover()
   const id = useId()
 
@@ -86,6 +89,7 @@ export function SingleDateField({ name, label = 'Date', placeholder = 'Select da
         placeholder={placeholder}
         required={required}
         value={date ? fmtLong(date) : ''}
+        data-start={date}
         style={{ cursor: 'pointer' }}
       />
       {open && (

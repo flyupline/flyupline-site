@@ -19,41 +19,37 @@ const destinations = [
 
 function DestinationSet({ hidden = false }) {
   return (
-    <div className="dest-set" aria-hidden={hidden || undefined}>
+    <ul className="sk-dest-set" aria-hidden={hidden || undefined}>
       {destinations.map(({ name, img }) => (
-        <Link
-          to="/flight-booking"
-          className="dest-card"
-          key={name}
-          tabIndex={hidden ? -1 : undefined}
-        >
-          <img src={img} alt="" loading="lazy" />
-          <div className="label">
-            <div>
-              <span>Travel to</span>
-              <h3>{name}</h3>
-            </div>
-            <div className="go"><IconArrowRight /></div>
-          </div>
-        </Link>
+        <li key={name}>
+          <Link
+            to={`/flight-booking?to=${encodeURIComponent(name)}`}
+            className="sk-dest"
+            tabIndex={hidden ? -1 : undefined}
+            aria-label={`Request a quote for flights to ${name}`}
+          >
+            <img src={img} alt="" loading="lazy" />
+            <span className="sk-dest-name">{name}</span>
+            <span className="sk-dest-go"><IconArrowRight /></span>
+          </Link>
+        </li>
       ))}
-    </div>
+    </ul>
   )
 }
 
 export default function DestinationsSlider() {
   return (
-    <section className="section">
-      <div className="container">
-        <Reveal className="dest-header">
-          <div>
-            <span className="eyebrow">Journey with FlyUp Line</span>
-            <h2 className="h2">Trendy travel locations</h2>
-          </div>
+    <section className="sk-section sk-dest-section" aria-labelledby="dest-title">
+      <div className="sk-wrap">
+        <Reveal className="sk-head">
+          <p className="sk-eyebrow">Trending destinations</p>
+          <h2 id="dest-title" className="sk-h2">Where will you fly next?</h2>
+          <p className="sk-sub">Pick a place and we start your quote with it already filled in.</p>
         </Reveal>
       </div>
-      <div className="dest-marquee">
-        <div className="dest-marquee-track">
+      <div className="sk-marquee">
+        <div className="sk-marquee-track">
           <DestinationSet />
           <DestinationSet hidden />
         </div>

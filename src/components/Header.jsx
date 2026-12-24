@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { IconMenu, IconX, IconPhone, IconMail } from './ui/Icons.jsx'
+import { IconMenu, IconX, IconPhone, IconMail, IconArrowRight } from './ui/Icons.jsx'
 import ThemeToggle from './ui/ThemeToggle.jsx'
+import Logo from './ui/Logo.jsx'
 
 const navItems = [
   { to: '/', label: 'Home' },
@@ -10,6 +11,9 @@ const navItems = [
   { to: '/contact', label: 'Contact' },
 ]
 
+const PHONE = '+20 120 529 5295'
+const PHONE_HREF = 'tel:+201205295295'
+
 export default function Header() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
@@ -17,12 +21,13 @@ export default function Header() {
   const menuRef = useRef(null)
   const openBtnRef = useRef(null)
   const closeBtnRef = useRef(null)
+  const sentinelRef = useRef(null)
 
+  // Glass header once the top sentinel leaves the viewport (no scroll listener).
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12)
-    window.addEventListener('scroll', onScroll, { passive: true })
-    onScroll()
-    return () => window.removeEventListener('scroll', onScroll)
+    const io = new IntersectionObserver(([e]) => setScrolled(!e.isIntersecting))
+    io.observe(sentinelRef.current)
+    return () => io.disconnect()
   }, [])
 
   useEffect(() => {
@@ -66,25 +71,30 @@ export default function Header() {
 
   return (
     <>
-      <header className={`site-header${scrolled ? ' scrolled' : ''}`}>
-        <div className="container inner">
-          <Link to="/" className="logo" aria-label="FlyUp Line — home">
-            <img className="logo-on-dark" src="/assets/img/logo2.png" alt="FlyUp Line" />
-            <img className="logo-on-light" src="/assets/img/logo2-dark.png" alt="FlyUp Line" />
+      <div ref={sentinelRef} className="header-sentinel" aria-hidden="true" />
+      <header className={`sk-header${scrolled ? ' is-scrolled' : ''}`}>
+        <div className="sk-wrap sk-header-inner">
+          <Link to="/" className="sk-logo" aria-label="FlyUp Line home">
+            <Logo animate title="FlyUp Line" />
           </Link>
-          <nav className="site-nav" aria-label="Main">
+          <nav className="sk-nav" aria-label="Main">
             {navItems.map(({ to, label }) => (
               <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => (isActive ? 'active' : undefined)}>
                 {label}
               </NavLink>
             ))}
           </nav>
-          <div className="header-actions">
-            <ThemeToggle />
-            <Link to="/flight-booking" className="btn btn-primary">Request a Flight Quote</Link>
+          <div className="sk-actions">
+            <ThemeToggle className="sk-icon-btn" />
+            <a href={PHONE_HREF} className="sk-icon-btn sk-hide-sm" aria-label={`Call us on ${PHONE}`}>
+              <IconPhone />
+            </a>
+            <Link to="/flight-booking" className="sk-btn sk-btn-accent sk-hide-md">
+              Request a free quote <IconArrowRight />
+            </Link>
             <button
               ref={openBtnRef}
-              className="menu-btn"
+              className="sk-icon-btn sk-menu-btn"
               aria-label="Open menu"
               aria-expanded={open}
               aria-controls="mobile-menu"
@@ -99,35 +109,39 @@ export default function Header() {
       <div
         ref={menuRef}
         id="mobile-menu"
-        className={`mobile-menu${open ? ' open' : ''}`}
+        className={`sk-menu${open ? ' open' : ''}`}
         role="dialog"
         aria-modal="true"
         aria-label="Menu"
         inert={!open}
       >
-        <div className="top">
-          <img className="logo-on-dark" src="/assets/img/logo2.png" alt="FlyUp Line" />
-          <img className="logo-on-light" src="/assets/img/logo2-dark.png" alt="FlyUp Line" />
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <ThemeToggle />
-            <button ref={closeBtnRef} className="menu-btn" aria-label="Close menu" onClick={() => setOpen(false)}>
+        <div className="sk-menu-top">
+          <Logo className="sk-menu-logo" />
+          <div className="sk-menu-tools">
+            <ThemeToggle className="sk-icon-btn" />
+            <button ref={closeBtnRef} className="sk-icon-btn" aria-label="Close menu" onClick={() => setOpen(false)}>
               <IconX />
             </button>
           </div>
         </div>
         <nav aria-label="Mobile">
-          {navItems.map(({ to, label }) => (
-            <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => (isActive ? 'active' : undefined)}>
+          {navItems.map(({ to, label }, i) => (
+            <NavLink
+              key={to}
+              to={to}
+              end={to === '/'}
+              style={{ '--i': i }}
+              className={({ isActive }) => (isActive ? 'active' : undefined)}
+            >
               {label}
+              <IconArrowRight />
             </NavLink>
           ))}
         </nav>
-        <div className="menu-cta">
-          <div className="menu-contact">
-            <a href="tel:+201205295295"><IconPhone style={{ width: 16, height: 16, marginRight: 8 }} /> +20 120 529 5295</a>
-            <a href="mailto:flyupline.booking@gmail.com"><IconMail style={{ width: 16, height: 16, marginRight: 8 }} /> flyupline.booking@gmail.com</a>
-          </div>
-          <Link to="/flight-booking" className="btn btn-primary btn-lg">Request a Flight Quote</Link>
+        <div className="sk-menu-foot">
+          <a href={PHONE_HREF}><IconPhone /> {PHONE}</a>
+          <a href="mailto:flyupline.booking@gmail.com"><IconMail /> flyupline.booking@gmail.com</a>
+          <Link to="/flight-booking" className="sk-btn sk-btn-accent sk-btn-lg">Request a free quote <IconArrowRight /></Link>
         </div>
       </div>
     </>
