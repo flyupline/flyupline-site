@@ -71,6 +71,7 @@ export default function Header() {
   return (
     <>
       <div ref={sentinelRef} className="header-sentinel" aria-hidden="true" />
+      <div className="sk-progress" aria-hidden="true"><span /></div>
       <header className={`sk-header${scrolled ? ' is-scrolled' : ''}`}>
         <div className="sk-wrap sk-header-inner">
           <Link to="/" className="sk-logo" aria-label="FlyUp Line home">

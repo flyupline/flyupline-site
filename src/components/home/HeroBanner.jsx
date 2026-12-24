@@ -84,7 +84,8 @@ export default function HeroBanner() {
         <div className="sk-hero-copy">
           <p className="sk-date">{today}</p>
           <h1 id="hero-title" className="sk-display">
-            The right flight,<br /><span>found for you.</span>
+            <span className="sk-line"><span>The right flight,</span></span>
+            <span className="sk-line"><span className="sk-accent">found for you.</span></span>
           </h1>
           <p className="sk-lead">
             Tell us where you&apos;re going. Our experts send hand-picked flight options within 24 hours, free.

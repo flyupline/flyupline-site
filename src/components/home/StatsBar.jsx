@@ -1,3 +1,4 @@
+import Reveal from '../ui/Reveal.jsx'
 import { IconClock, IconHeadset, IconGlobe, IconShield } from '../ui/Icons.jsx'
 
 const stats = [
@@ -11,14 +12,14 @@ export default function StatsBar() {
   return (
     <section className="sk-trust" aria-label="Why travelers trust FlyUp Line">
       <div className="sk-wrap">
-        <ul className="sk-trust-grid">
+        <Reveal as="ul" className="sk-trust-grid">
           {stats.map(({ Icon, title, text }) => (
             <li key={title}>
               <span className="sk-ico"><Icon /></span>
               <div><strong>{title}</strong><span>{text}</span></div>
             </li>
           ))}
-        </ul>
+        </Reveal>
       </div>
     </section>
   )

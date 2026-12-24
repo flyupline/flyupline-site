@@ -39,8 +39,6 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="sk-footer-mark" aria-hidden="true"><Logo /></div>
-
         <div className="sk-footer-bottom">
           <span>© {new Date().getFullYear()} FlyUp Line. All rights reserved. Designed &amp; developed by Graphxify.</span>
           <div className="sk-social">
@@ -49,6 +47,8 @@ export default function Footer() {
             <a href="https://www.instagram.com/flyupline/" target="_blank" rel="noreferrer" aria-label="FlyUp Line on Instagram"><IconInstagram /></a>
           </div>
         </div>
+
+        <div className="sk-footer-mark" aria-hidden="true"><Logo /></div>
       </div>
     </footer>
   )

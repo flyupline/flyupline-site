@@ -22,7 +22,7 @@ export default function Testimonials() {
 
   const { author, quote } = testimonials[i]
   return (
-    <section className="sk-section" aria-labelledby="testi-title">
+    <section className="sk-section sk-testi-section" aria-labelledby="testi-title">
       <div className="sk-wrap">
         <Reveal
           className="sk-testi"
@@ -44,6 +44,8 @@ export default function Testimonials() {
             <span className="sk-testi-count">{i + 1} / {testimonials.length}</span>
             <button type="button" className="sk-icon-btn" onClick={() => go(1)} aria-label="Next review"><IconArrowRight /></button>
           </div>
+          {/* Shows time until the next review; restarts on change or resume. */}
+          <span key={`${i}-${paused}`} className={`sk-testi-timer${paused ? ' is-paused' : ''}`} aria-hidden="true"><i /></span>
         </Reveal>
       </div>
     </section>
