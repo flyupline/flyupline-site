@@ -37,7 +37,14 @@ export function setTheme(theme) {
   return t
 }
 
+// The public site is light-only; admin and quote pages keep the visitor's choice.
+export const isThemedPath = (pathname) => /^\/(admin|quote)(\/|$)/.test(pathname)
+
+export function themeForPath(pathname) {
+  return applyTheme(isThemedPath(pathname) ? getStoredTheme() || systemTheme() : 'light')
+}
+
 // Called once at boot, before React renders, to avoid a flash of the wrong theme.
 export function initTheme() {
-  return applyTheme(getStoredTheme() || systemTheme())
+  return themeForPath(window.location.pathname)
 }

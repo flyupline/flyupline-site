@@ -10,6 +10,7 @@ import PrivacyPolicy from './pages/PrivacyPolicy.jsx'
 import TermsConditions from './pages/TermsConditions.jsx'
 import NotFound from './pages/NotFound.jsx'
 import StickyCta from './components/StickyCta.jsx'
+import { themeForPath } from './lib/theme.js'
 
 // Admin + customer-quote code (and Supabase) load only on their own routes,
 // keeping the marketing pages lean.
@@ -34,6 +35,7 @@ function ScrollToTop() {
 function App() {
   const { pathname } = useLocation()
   const bare = pathname.startsWith('/admin') || pathname.startsWith('/quote')
+  useEffect(() => { themeForPath(pathname) }, [pathname])
 
   return (
     <div className={bare ? undefined : 'pub'}>

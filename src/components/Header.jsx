@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { IconMenu, IconX, IconPhone, IconMail, IconArrowRight } from './ui/Icons.jsx'
-import ThemeToggle from './ui/ThemeToggle.jsx'
 import Logo from './ui/Logo.jsx'
 
 const navItems = [
@@ -85,7 +84,6 @@ export default function Header() {
             ))}
           </nav>
           <div className="sk-actions">
-            <ThemeToggle className="sk-icon-btn" />
             <a href={PHONE_HREF} className="sk-icon-btn sk-hide-sm" aria-label={`Call us on ${PHONE}`}>
               <IconPhone />
             </a>
@@ -118,7 +116,6 @@ export default function Header() {
         <div className="sk-menu-top">
           <Logo className="sk-menu-logo" />
           <div className="sk-menu-tools">
-            <ThemeToggle className="sk-icon-btn" />
             <button ref={closeBtnRef} className="sk-icon-btn" aria-label="Close menu" onClick={() => setOpen(false)}>
               <IconX />
             </button>

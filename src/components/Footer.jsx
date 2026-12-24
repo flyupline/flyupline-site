@@ -2,14 +2,6 @@ import { Link } from 'react-router-dom'
 import { IconPhone, IconMail, IconClock, IconFacebook, IconInstagram, IconTwitterX, IconArrowRight } from './ui/Icons.jsx'
 import Logo from './ui/Logo.jsx'
 
-const payments = [
-  ['/assets/img/home1/icon/visa-logo.svg', 'Visa'],
-  ['/assets/img/home1/icon/master-card.png', 'Mastercard'],
-  ['/assets/img/home1/icon/paypal-logo.svg', 'PayPal'],
-  ['/assets/img/home1/icon/e-transfer.png', 'Interac e-Transfer'],
-  ['/assets/img/home1/icon/skrill-logo.svg', 'Skrill'],
-]
-
 export default function Footer() {
   return (
     <footer className="sk-footer">
@@ -44,11 +36,6 @@ export default function Footer() {
           <div className="sk-footer-col">
             <h2>Secure payments</h2>
             <p>Pay safely once your booking is confirmed.</p>
-            <ul className="sk-payments">
-              {payments.map(([src, alt]) => (
-                <li key={alt}><img src={src} alt={alt} loading="lazy" /></li>
-              ))}
-            </ul>
           </div>
         </div>
 

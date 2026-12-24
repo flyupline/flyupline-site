@@ -7,14 +7,6 @@ const stats = [
   { Icon: IconShield, title: 'Secure payments', text: 'Pay only once you confirm' },
 ]
 
-const payments = [
-  ['/assets/img/home1/icon/visa-logo.svg', 'Visa'],
-  ['/assets/img/home1/icon/master-card.png', 'Mastercard'],
-  ['/assets/img/home1/icon/paypal-logo.svg', 'PayPal'],
-  ['/assets/img/home1/icon/e-transfer.png', 'Interac e-Transfer'],
-  ['/assets/img/home1/icon/skrill-logo.svg', 'Skrill'],
-]
-
 export default function StatsBar() {
   return (
     <section className="sk-trust" aria-label="Why travelers trust FlyUp Line">
@@ -26,9 +18,6 @@ export default function StatsBar() {
               <div><strong>{title}</strong><span>{text}</span></div>
             </li>
           ))}
-        </ul>
-        <ul className="sk-pay-row" aria-label="Accepted payment methods">
-          {payments.map(([src, alt]) => <li key={alt}><img src={src} alt={alt} loading="lazy" /></li>)}
         </ul>
       </div>
     </section>

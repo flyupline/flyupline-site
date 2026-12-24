@@ -15,17 +15,19 @@ Dials: DESIGN_VARIANCE 7 · MOTION_INTENSITY 6 · VISUAL_DENSITY 4.
 - **Sky:** decorative only, for flight paths, timeline dots and background washes. Text never uses the light sky values.
 
 ## Tokens (scoped to `.pub`, so the admin keeps its own theme)
-| Token | Light | Dark |
-|---|---|---|
-| `--sky-0` page | #EEF4FB | #0A1220 |
-| `--sky-1` wash | #DCE8F6 | #101B2E |
-| `--card` | rgba(255,255,255,.86) | rgba(20,31,50,.82) |
-| `--ink` text | #0F1720 | #EEF3FA |
-| `--ink-2` body | #3D4A5C | #B4C0D2 |
-| `--ink-3` meta | #5B6878 | #8E9BB0 |
-| `--hair` | rgba(15,23,32,.09) | rgba(255,255,255,.09) |
-| `--sky-line` | #7FA6D6 | #5E86BA |
-| `--accent` | #FF6200 | #FF6200 |
+The public site is light only (decided 2026-12-24). Admin and `/quote` pages keep the light/dark toggle.
+
+| Token | Value |
+|---|---|
+| `--sky-0` page | #EEF4FB |
+| `--sky-1` wash | #DCE8F6 |
+| `--card` | rgba(255,255,255,.86) |
+| `--ink` text | #0F1720 |
+| `--ink-2` body | #3D4A5C |
+| `--ink-3` meta | #5B6878 |
+| `--hair` | rgba(15,23,32,.09) |
+| `--sky-line` | #7FA6D6 |
+| `--accent` | #FF6200 |
 
 - **Shape:**
   - Every interactive element is a full pill (999px).
@@ -45,7 +47,7 @@ Dials: DESIGN_VARIANCE 7 · MOTION_INTENSITY 6 · VISUAL_DENSITY 4.
 - The header is a floating glass bar 72px tall: logo, then a centred pill group with a dark active pill, then actions.
 - Home uses a different layout family in each section:
   1. Hero: headline on the left, the beach photo with the animated flight path on the right, and a full-width quote console below. Below 1024px the scene is hidden so the console stays above the fold.
-  2. Trust row: four claims plus payment logos.
+  2. Trust row: four claims. No payment logos (removed at the client's request).
   3. "What lands in your inbox": an example quote rendered as a real component, next to a request tracker timeline.
   4. Destinations marquee (the only marquee on the page).
   5. Bento grid of services, with a photo tile and a years tile.
@@ -88,7 +90,7 @@ The example quote has no prices or airline brands. It is labelled "Example". Pri
 ## Do / Don't
 - **Do** keep routes, nav labels and form field names unchanged.
 - **Do** use focus rings that are visible on both the sky and the cards.
-- **Do** check AA contrast in light and in dark.
+- **Do** check AA contrast on the light sky background.
 - **Don't** use em-dashes in visible copy.
 - **Don't** add new statistics, fake prices or airline logos.
 - **Don't** use more than one marquee.

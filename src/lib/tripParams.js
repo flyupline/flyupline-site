@@ -29,6 +29,6 @@ export function readTrip(sp) {
     pax: { adult: count(sp.get('adult'), 1, 9), child: count(sp.get('child'), 0, 9), infant: count(sp.get('infant'), 0, 9) },
     cabin: CABINS.includes(sp.get('cabin')) ? sp.get('cabin') : 'Economy',
     purpose: PURPOSES.includes(sp.get('purpose')) ? sp.get('purpose') : '',
-    prefilled: [...sp.keys()].length > 0,
+    prefilled: [...sp.keys()].some((k) => k !== 'trip'), // a bare ?trip= (Multi-city link) fills nothing in
   }
 }
