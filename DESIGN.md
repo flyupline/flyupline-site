@@ -51,7 +51,7 @@ The public site is light only (decided 2026-12-24). Admin and `/quote` pages kee
 - Container 1240px, with 20px gutters on mobile.
 - The header is a floating glass bar 72px tall: logo, then a centred pill group with a dark active pill, then actions.
 - Home uses a different layout family in each section:
-  1. Hero: headline on the left, the beach photo with the animated flight path on the right, and a full-width quote console below. Below 1024px the scene is hidden so the console stays above the fold.
+  1. Hero, "Window seat": a departure-board headline ("NEXT STOP" over six split-flap tiles spelling a destination) on the left, an airplane window on the right showing the same destination, and the full-width quote console below with a dashed boarding-pass tear line above "Travelling for". The board and window cycle through 8 destinations the site already features (FRANCE, GREECE, EGYPT, CANADA, BRAZIL, SPAIN, MEXICO, USA) every 4.2s, with a pause button on the window. 768-1024px: smaller window, no chips. Below 768px: window hidden, board enlarged so the console stays above the fold.
   2. Trust strip: four claims between two hairlines, divided by vertical rules (not cards). No payment logos (removed at the client's request).
   3. "What lands in your inbox": an example quote rendered as a real component, next to a request tracker timeline.
   4. Destinations marquee (the only marquee on the page).
@@ -65,7 +65,9 @@ The public site is light only (decided 2026-12-24). Admin and `/quote` pages kee
 | Motion | Why |
 |---|---|
 | Logo plane takes off from the runway on load (once) | Brand moment |
-| Hero flight path draws itself, and the airplane flies along it with SVG `animateMotion` | Storytelling: take-off |
+| Window shade lifts on load to reveal the destination | Storytelling: arriving at the window seat |
+| Board tiles flip only where a letter changes; window photo crossfades in sync | State: the next destination |
+| Logo plane waits on the runway, then takes off along a dashed orange route around the window (SVG `animateMotion`) | Storytelling: take-off |
 | Request tracker steps light up one at a time when scrolled into view (once) | Explains the process |
 | Reveal on scroll: fade-up, using the existing `Reveal` (IntersectionObserver) | Hierarchy |
 | Buttons lift on hover and press on `:active` | Feedback |
