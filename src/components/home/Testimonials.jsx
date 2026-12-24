@@ -34,7 +34,7 @@ export default function Testimonials() {
         <div className="testi-grid">
           {testimonials.map(({ author, quote }, i) => (
             <Reveal className="testi-card" key={author} delay={i * 90}>
-              <div className="testi-stars" aria-label="5 out of 5 stars">
+              <div className="testi-stars" role="img" aria-label="5 out of 5 stars">
                 {[...Array(5)].map((_, s) => (
                   <IconStar key={s} />
                 ))}

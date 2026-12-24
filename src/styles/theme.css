@@ -9,6 +9,8 @@
   --brand: #ff6100;
   --brand-2: #fbb03b;
   --brand-soft: rgba(255, 97, 0, 0.12);
+  /* Fills under white text: #ff6100 is only 3.0:1 with white, this is 4.5:1 (WCAG AA). */
+  --brand-strong: #cc4d00;
 
   /* Surfaces */
   --bg: #0a0a0b;
@@ -20,7 +22,7 @@
   /* Text */
   --text: #f6f5f4;
   --text-2: rgba(255, 255, 255, 0.66);
-  --text-3: rgba(255, 255, 255, 0.42);
+  --text-3: rgba(255, 255, 255, 0.56);
 
   /* Type */
   --font-head: 'Rubik', sans-serif;
@@ -225,12 +227,12 @@ h6 {
 }
 
 .btn-primary {
-  background: var(--brand);
+  background: var(--brand-strong);
   color: #fff;
 }
 
 .btn-primary:hover {
-  background: #ff7420;
+  background: #b84300;
   transform: translateY(-2px);
   box-shadow: var(--glow);
 }
@@ -1397,7 +1399,7 @@ h6 {
 }
 
 .segmented button.active {
-  background: var(--brand);
+  background: var(--brand-strong);
   color: #fff;
 }
 
@@ -1520,7 +1522,8 @@ h6 {
   border-bottom: none;
 }
 
-.suggest-item:hover {
+.suggest-item:hover,
+.suggest-item.active {
   background: rgba(255, 97, 0, 0.1);
 }
 
@@ -2185,7 +2188,7 @@ h6 {
 }
 
 .cal-cell.sel {
-  background: var(--brand);
+  background: var(--brand-strong);
   color: #fff;
   font-weight: 600;
 }
@@ -2226,7 +2229,7 @@ h6 {
 
   --text: #15151a;
   --text-2: rgba(20, 20, 26, 0.72);
-  --text-3: rgba(20, 20, 26, 0.52);
+  --text-3: rgba(20, 20, 26, 0.66);
 
   --brand-soft: rgba(255, 97, 0, 0.10);
   --shadow-1: 0 18px 38px -26px rgba(10, 10, 20, 0.35);
@@ -2237,7 +2240,7 @@ h6 {
 
 /* Amber reads poorly on white — use the stronger brand orange for accents. */
 :root[data-theme='light'] {
-  --brand-2: #d94f00;
+  --brand-2: #b84300;
 }
 
 /* Smooth, non-jarring theme change */

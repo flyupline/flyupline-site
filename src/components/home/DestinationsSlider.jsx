@@ -26,9 +26,8 @@ function DestinationSet({ hidden = false }) {
           className="dest-card"
           key={name}
           tabIndex={hidden ? -1 : undefined}
-          aria-label={hidden ? undefined : `Request a flight quote to ${name}`}
         >
-          <img src={img} alt={hidden ? '' : name} loading="lazy" />
+          <img src={img} alt="" loading="lazy" />
           <div className="label">
             <div>
               <span>Travel to</span>

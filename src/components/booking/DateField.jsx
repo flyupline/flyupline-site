@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useId, useMemo, useState } from 'react'
 import { IconCalendar } from '../ui/Icons.jsx'
 import Calendar from './Calendar.jsx'
+import usePopover from './usePopover.js'
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
@@ -19,16 +20,6 @@ const fmtLong = (isoStr) => {
   return `${MONTHS[Number(m) - 1]} ${Number(d)}, ${y}`
 }
 
-function useOutsideClose(ref, close) {
-  useEffect(() => {
-    const onDocClick = (e) => {
-      if (ref.current && !ref.current.contains(e.target)) close()
-    }
-    document.addEventListener('click', onDocClick)
-    return () => document.removeEventListener('click', onDocClick)
-  }, [ref, close])
-}
-
 export function DateRangeField({ name, label = 'Dates', placeholder = 'Select dates', required = true, defaultToWeek = true }) {
   const defaults = useMemo(() => {
     if (!defaultToWeek) return { start: '', end: '' }
@@ -40,24 +31,23 @@ export function DateRangeField({ name, label = 'Dates', placeholder = 'Select da
 
   const [start, setStart] = useState(defaults.start)
   const [end, setEnd] = useState(defaults.end)
-  const [open, setOpen] = useState(false)
-  const wrapRef = useRef(null)
-  useOutsideClose(wrapRef, () => setOpen(false))
+  const { open, close, wrapProps, triggerProps } = usePopover()
+  const id = useId()
 
   const display = start && end ? `${fmtShort(start)} — ${fmtShort(end)}, ${end.split('-')[0]}` : ''
 
   return (
-    <div className="field field-icon" ref={wrapRef}>
-      <label>{label}{required && '*'}</label>
+    <div className="field field-icon" {...wrapProps}>
+      <label htmlFor={id}>{label}{required && '*'}</label>
       <IconCalendar />
       <input
         type="text"
+        id={id}
         name={name}
-        readOnly
+        {...triggerProps}
         placeholder={placeholder}
         required={required}
         value={display}
-        onClick={() => setOpen((o) => !o)}
         style={{ cursor: 'pointer' }}
       />
       {open && (
@@ -69,7 +59,7 @@ export function DateRangeField({ name, label = 'Dates', placeholder = 'Select da
             onSelect={({ start: s, end: e }) => {
               setStart(s)
               setEnd(e)
-              if (e) setOpen(false)
+              if (e) close()
             }}
           />
           <div className="cal-hint">{start && !end ? 'Now pick your return date' : 'Select your travel dates'}</div>
@@ -81,22 +71,21 @@ export function DateRangeField({ name, label = 'Dates', placeholder = 'Select da
 
 export function SingleDateField({ name, label = 'Date', placeholder = 'Select date', required = true }) {
   const [date, setDate] = useState('')
-  const [open, setOpen] = useState(false)
-  const wrapRef = useRef(null)
-  useOutsideClose(wrapRef, () => setOpen(false))
+  const { open, close, wrapProps, triggerProps } = usePopover()
+  const id = useId()
 
   return (
-    <div className="field field-icon" ref={wrapRef}>
-      <label>{label}{required && '*'}</label>
+    <div className="field field-icon" {...wrapProps}>
+      <label htmlFor={id}>{label}{required && '*'}</label>
       <IconCalendar />
       <input
         type="text"
+        id={id}
         name={name}
-        readOnly
+        {...triggerProps}
         placeholder={placeholder}
         required={required}
         value={date ? fmtLong(date) : ''}
-        onClick={() => setOpen((o) => !o)}
         style={{ cursor: 'pointer' }}
       />
       {open && (
@@ -106,7 +95,7 @@ export function SingleDateField({ name, label = 'Date', placeholder = 'Select da
             start={date}
             onSelect={({ start: s }) => {
               setDate(s)
-              setOpen(false)
+              close()
             }}
           />
         </div>

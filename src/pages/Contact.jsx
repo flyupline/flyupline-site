@@ -69,20 +69,20 @@ export default function Contact() {
                 <form onSubmit={onSubmit}>
                   <div className="form-grid">
                     <div className="field full">
-                      <label>Full name*</label>
-                      <input name="name" type="text" placeholder="Full name" required minLength={2} autoComplete="name" title="Please enter your full name." />
+                      <label htmlFor="contact-name">Full name*</label>
+                      <input id="contact-name" name="name" type="text" placeholder="Full name" required minLength={2} autoComplete="name" title="Please enter your full name." />
                     </div>
                     <div className="field">
-                      <label>Email*</label>
-                      <input name="email" type="email" placeholder="you@email.com" required pattern={EMAIL_PATTERN} autoComplete="email" title="Enter a valid email address, e.g. you@email.com." />
+                      <label htmlFor="contact-email">Email*</label>
+                      <input id="contact-email" name="email" type="email" placeholder="you@email.com" required pattern={EMAIL_PATTERN} autoComplete="email" title="Enter a valid email address, e.g. you@email.com." />
                     </div>
                     <div className="field">
-                      <label>Phone (optional)</label>
-                      <input name="phone" type="tel" placeholder="e.g. +20 120 529 5295" pattern={PHONE_PATTERN} autoComplete="tel" title="Enter a valid phone number (7–20 digits), or leave blank." />
+                      <label htmlFor="contact-phone">Phone (optional)</label>
+                      <input id="contact-phone" name="phone" type="tel" placeholder="e.g. +20 120 529 5295" pattern={PHONE_PATTERN} autoComplete="tel" title="Enter a valid phone number (7–20 digits), or leave blank." />
                     </div>
                     <div className="field full">
-                      <label>Your message*</label>
-                      <textarea name="message" placeholder="How can we help with your trip?" required minLength={5}></textarea>
+                      <label htmlFor="contact-message">Your message*</label>
+                      <textarea id="contact-message" name="message" placeholder="How can we help with your trip?" required minLength={5}></textarea>
                     </div>
                   </div>
                   <div className="form-foot" style={{ alignItems: 'flex-start' }}>

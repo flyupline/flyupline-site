@@ -13,8 +13,8 @@ import { IconShield, IconClock, IconTag, IconHeadset, IconPhone, IconMail, IconC
 function CabinClassField() {
   return (
     <div className="field">
-      <label>Cabin class</label>
-      <select name="cabin_class" defaultValue="Economy">
+      <label htmlFor="quote-cabin">Cabin class</label>
+      <select id="quote-cabin" name="cabin_class" defaultValue="Economy">
         <option>Economy</option>
         <option>Business</option>
         <option>First Class</option>
@@ -29,8 +29,9 @@ function PersonalFields() {
       <h3 className="h3" style={{ margin: '36px 0 20px' }}>Your contact details</h3>
       <div className="form-grid">
         <div className="field full">
-          <label>Full name*</label>
+          <label htmlFor="quote-name">Full name*</label>
           <input
+            id="quote-name"
             name="fullname"
             type="text"
             placeholder="Full name"
@@ -41,8 +42,9 @@ function PersonalFields() {
           />
         </div>
         <div className="field">
-          <label>Email*</label>
+          <label htmlFor="quote-email">Email*</label>
           <input
+            id="quote-email"
             name="email"
             type="email"
             placeholder="you@email.com"
@@ -53,8 +55,9 @@ function PersonalFields() {
           />
         </div>
         <div className="field">
-          <label>Phone (optional)</label>
+          <label htmlFor="quote-phone">Phone (optional)</label>
           <input
+            id="quote-phone"
             name="phone"
             type="tel"
             placeholder="e.g. +20 120 529 5295"
@@ -64,8 +67,8 @@ function PersonalFields() {
           />
         </div>
         <div className="field full">
-          <label>Notes (optional)</label>
-          <textarea name="message" placeholder="Seat preferences, baggage, special requests..."></textarea>
+          <label htmlFor="quote-notes">Notes (optional)</label>
+          <textarea id="quote-notes" name="message" placeholder="Seat preferences, baggage, special requests..."></textarea>
         </div>
       </div>
     </>

@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
+import { useId, useState } from 'react'
 import { IconUsers, IconChevronDown } from '../ui/Icons.jsx'
+import usePopover from './usePopover.js'
 
 const rows = [
   { key: 'adult', title: 'Adults', inputName: 'adult_quantity', min: 1 },
@@ -9,16 +10,8 @@ const rows = [
 
 export default function PassengerDropdown() {
   const [counts, setCounts] = useState({ adult: 1, child: 0, infant: 0 })
-  const [open, setOpen] = useState(false)
-  const wrapRef = useRef(null)
-
-  useEffect(() => {
-    const onDocClick = (e) => {
-      if (wrapRef.current && !wrapRef.current.contains(e.target)) setOpen(false)
-    }
-    document.addEventListener('click', onDocClick)
-    return () => document.removeEventListener('click', onDocClick)
-  }, [])
+  const { open, wrapProps, triggerProps } = usePopover()
+  const id = useId()
 
   const change = (key, delta, min) =>
     setCounts((c) => ({ ...c, [key]: Math.max(min, c[key] + delta) }))
@@ -27,16 +20,14 @@ export default function PassengerDropdown() {
   const summary = `${total} traveler${total > 1 ? 's' : ''}`
 
   return (
-    <div className="field field-icon" ref={wrapRef}>
-      <label>Travelers</label>
+    <div className="field field-icon" {...wrapProps}>
+      <label htmlFor={id}>Travelers</label>
       <IconUsers />
       <input
         type="text"
-        readOnly
+        id={id}
         value={summary}
-        onClick={() => setOpen((o) => !o)}
-        aria-haspopup="true"
-        aria-expanded={open}
+        {...triggerProps}
         style={{ cursor: 'pointer', paddingRight: 38, textOverflow: 'ellipsis' }}
       />
       <IconChevronDown
@@ -52,7 +43,7 @@ export default function PassengerDropdown() {
               <span>{title}</span>
               <div className="counter">
                 <button type="button" aria-label={`Fewer ${title}`} onClick={() => change(key, -1, min)}>−</button>
-                <output>{counts[key]}</output>
+                <output aria-live="polite" aria-label={`${title}: ${counts[key]}`}>{counts[key]}</output>
                 <button type="button" aria-label={`More ${title}`} onClick={() => change(key, 1, min)}>+</button>
               </div>
             </div>
