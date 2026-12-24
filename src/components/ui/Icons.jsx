@@ -195,3 +195,15 @@ export const IconSeat = (p) => (
     <path d="M13 16a4 4 0 0 0 4-4V6a2 2 0 0 0-4 0v4a2 2 0 0 1-2 2H9" />
   </svg>
 )
+
+export const IconPause = (p) => (
+  <svg {...base} {...p}>
+    <path d="M9 5v14M15 5v14" />
+  </svg>
+)
+
+export const IconPlay = (p) => (
+  <svg {...base} {...p}>
+    <path d="M8 5.5v13l10.5-6.5z" />
+  </svg>
+)
