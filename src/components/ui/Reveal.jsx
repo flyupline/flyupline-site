@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 
 // Subtle fade-up on scroll. Renders children inside a div that transitions
 // once it enters the viewport; respects prefers-reduced-motion via CSS.
-export default function Reveal({ children, delay = 0, className = '', as: Tag = 'div' }) {
+export default function Reveal({ children, delay = 0, className = '', as: Tag = 'div', ...rest }) {
   const ref = useRef(null)
   const [inView, setInView] = useState(false)
 
@@ -24,6 +24,7 @@ export default function Reveal({ children, delay = 0, className = '', as: Tag = 
 
   return (
     <Tag
+      {...rest}
       ref={ref}
       className={`reveal${inView ? ' in' : ''} ${className}`.trim()}
       style={delay ? { transitionDelay: `${delay}ms` } : undefined}

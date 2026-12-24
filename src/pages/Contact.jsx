@@ -10,8 +10,8 @@ import { IconPhone, IconMail, IconClock } from '../components/ui/Icons.jsx'
 export default function Contact() {
   const [status, setStatus] = useState('idle')
   usePageMeta(
-    'Contact Us — FlyUp Line',
-    'Reach the FlyUp Line team anytime — 24/7 support by phone or email for flight quotes, bookings, and travel questions.'
+    'Contact Us | FlyUp Line',
+    'Reach the FlyUp Line team anytime, with 24/7 support by phone or email for flight quotes, bookings, and travel questions.'
   )
 
   const onSubmit = async (e) => {
@@ -30,7 +30,7 @@ export default function Contact() {
     <>
       <PageHero
         title="Contact Us"
-        lead="Questions, changes, or a trip you're dreaming about — we're here around the clock."
+        lead="Questions, changes, or a trip you're dreaming about. We're here around the clock."
         bg="/assets/img/innerpage/inner-banner-contact-bg.png"
       />
       <div className="container section-tight">
@@ -54,7 +54,7 @@ export default function Contact() {
               <div className="ico"><IconClock /></div>
               <div>
                 <h3>Opening hours</h3>
-                <span>24 / 7 — every day</span>
+                <span>24/7, every day</span>
               </div>
             </div>
           </Reveal>

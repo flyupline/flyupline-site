@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import PageHero from '../components/PageHero.jsx'
 import RouteFields from '../components/booking/RouteFields.jsx'
 import PassengerDropdown from '../components/booking/PassengerDropdown.jsx'
@@ -8,13 +9,14 @@ import Reveal from '../components/ui/Reveal.jsx'
 import { submitRequest } from '../lib/submitRequest.js'
 import { EMAIL_PATTERN, PHONE_PATTERN } from '../lib/validation.js'
 import usePageMeta from '../lib/usePageMeta.js'
+import { readTrip } from '../lib/tripParams.js'
 import { IconShield, IconClock, IconTag, IconHeadset, IconPhone, IconMail, IconCheck, IconPlus, IconX } from '../components/ui/Icons.jsx'
 
-function CabinClassField() {
+function CabinClassField({ value = 'Economy' }) {
   return (
     <div className="field">
       <label htmlFor="quote-cabin">Cabin class</label>
-      <select id="quote-cabin" name="cabin_class" defaultValue="Economy">
+      <select id="quote-cabin" name="cabin_class" defaultValue={value}>
         <option>Economy</option>
         <option>Business</option>
         <option>First Class</option>
@@ -23,15 +25,16 @@ function CabinClassField() {
   )
 }
 
-function PersonalFields() {
+function PersonalFields({ trip }) {
   return (
     <>
-      <h3 className="h3" style={{ margin: '36px 0 20px' }}>Your contact details</h3>
+      <h3 className="h3 sk-form-step" id="contact-details">Your contact details</h3>
       <div className="form-grid">
         <div className="field full">
           <label htmlFor="quote-name">Full name*</label>
           <input
             id="quote-name"
+            data-autofocus={trip.prefilled || undefined}
             name="fullname"
             type="text"
             placeholder="Full name"
@@ -51,7 +54,7 @@ function PersonalFields() {
             required
             pattern={EMAIL_PATTERN}
             autoComplete="email"
-            title="Enter a valid email address, e.g. you@email.com — this is where we'll send your options."
+            title="Enter a valid email address, e.g. you@email.com. This is where we'll send your options."
           />
         </div>
         <div className="field">
@@ -68,7 +71,7 @@ function PersonalFields() {
         </div>
         <div className="field full">
           <label htmlFor="quote-notes">Notes (optional)</label>
-          <textarea id="quote-notes" name="message" placeholder="Seat preferences, baggage, special requests..."></textarea>
+          <textarea id="quote-notes" name="message" placeholder="Seat preferences, baggage, special requests..." defaultValue={trip.purpose ? `Trip type: ${trip.purpose}` : undefined}></textarea>
         </div>
       </div>
     </>
@@ -80,7 +83,7 @@ function FormFoot({ sending }) {
     <div className="form-foot">
       <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ display: 'none' }} />
       <button type="submit" className="btn btn-primary btn-lg" disabled={sending}>
-        {sending ? 'Sending...' : 'Request My Quote'}
+        {sending ? 'Sending...' : 'Send my request'}
       </button>
       <ul className="reassure">
         <li><IconCheck /> Free, no-obligation quote</li>
@@ -110,45 +113,45 @@ function useQuoteForm(endpoint) {
   return { status, setStatus, onSubmit }
 }
 
-function RoundtripForm() {
+function RoundtripForm({ trip }) {
   const { status, setStatus, onSubmit } = useQuoteForm('Roundtrip flight quote request')
   if (status === 'success') return <SuccessPanel onReset={() => setStatus('idle')} resetLabel="Request another quote" />
 
   return (
     <form onSubmit={onSubmit}>
       {status === 'error' && <ErrorNotice />}
-      <RouteFields />
+      <RouteFields initialFrom={trip.from} initialTo={trip.to} />
       <div className="form-grid trip-grid">
-        <DateRangeField name="multiCityDate4" label="Travel dates" />
-        <CabinClassField />
-        <PassengerDropdown />
+        <DateRangeField name="multiCityDate4" label="Travel dates" initialStart={trip.start} initialEnd={trip.end} />
+        <CabinClassField value={trip.cabin} />
+        <PassengerDropdown initial={trip.pax} />
       </div>
-      <PersonalFields />
+      <PersonalFields trip={trip} />
       <FormFoot sending={status === 'sending'} />
     </form>
   )
 }
 
-function OnewayForm() {
+function OnewayForm({ trip }) {
   const { status, setStatus, onSubmit } = useQuoteForm('One-way flight quote request')
   if (status === 'success') return <SuccessPanel onReset={() => setStatus('idle')} resetLabel="Request another quote" />
 
   return (
     <form onSubmit={onSubmit}>
       {status === 'error' && <ErrorNotice />}
-      <RouteFields />
+      <RouteFields initialFrom={trip.from} initialTo={trip.to} />
       <div className="form-grid trip-grid">
-        <SingleDateField name="onewaydate" label="Departure date" />
-        <CabinClassField />
-        <PassengerDropdown />
+        <SingleDateField name="onewaydate" label="Departure date" initial={trip.start} />
+        <CabinClassField value={trip.cabin} />
+        <PassengerDropdown initial={trip.pax} />
       </div>
-      <PersonalFields />
+      <PersonalFields trip={trip} />
       <FormFoot sending={status === 'sending'} />
     </form>
   )
 }
 
-function MulticityForm() {
+function MulticityForm({ trip }) {
   const { status, setStatus, onSubmit } = useQuoteForm('Multi-city flight quote request')
   const [extraTrip, setExtraTrip] = useState(false)
   if (status === 'success') return <SuccessPanel onReset={() => setStatus('idle')} resetLabel="Request another quote" />
@@ -159,7 +162,7 @@ function MulticityForm() {
 
       <div className="trip-row">
         <span className="tag">Trip 1</span>
-        <RouteFields />
+        <RouteFields initialFrom={trip.from} initialTo={trip.to} />
         <div className="form-grid trip-grid">
           <DateRangeField name="multiCityDate1" label="Dates" />
         </div>
@@ -188,10 +191,10 @@ function MulticityForm() {
       </button>
 
       <div className="form-grid trip-grid">
-        <CabinClassField />
-        <PassengerDropdown />
+        <CabinClassField value={trip.cabin} />
+        <PassengerDropdown initial={trip.pax} />
       </div>
-      <PersonalFields />
+      <PersonalFields trip={trip} />
       <FormFoot sending={status === 'sending'} />
     </form>
   )
@@ -204,9 +207,21 @@ const tripTabs = [
 ]
 
 export default function FlightBooking() {
-  const [activeTab, setActiveTab] = useState('roundtrip')
+  const [searchParams] = useSearchParams()
+  const [trip] = useState(() => readTrip(searchParams))
+  const [activeTab, setActiveTab] = useState(trip.trip)
+  const panelRef = useRef(null)
+
+  // Arriving from the home console or a destination card: the trip is filled in, so go straight to contact details.
+  useEffect(() => {
+    if (!trip.prefilled) return
+    const name = panelRef.current?.querySelector('[data-autofocus]')
+    if (!name) return
+    name.focus({ preventScroll: true })
+    panelRef.current.scrollIntoView({ block: 'start' })
+  }, [trip.prefilled])
   usePageMeta(
-    'Request a Flight Quote — FlyUp Line',
+    'Request a Flight Quote | FlyUp Line',
     'Tell us your travel plans and FlyUp Line’s travel experts will send you personalized flight options and prices within 24 hours. Free, no-obligation quotes.'
   )
 
@@ -217,12 +232,17 @@ export default function FlightBooking() {
       <PageHero
         title="Request a Flight Quote"
         crumb="Request a Quote"
-        lead="Share your trip details and our travel experts will hand-pick the best available fares for you — free, and with no obligation."
+        lead="Share your trip details and our travel experts will hand-pick the best available fares for you. Free, with no obligation."
         bg="/assets/img/innerpage/inner-banner-flight-booking-bg.jpg"
       />
       <div className="container section-tight">
         <div className="quote-layout">
-          <Reveal className="panel">
+          <div className="panel" ref={panelRef}>
+            {trip.prefilled && (
+              <p className="sk-prefill-note" role="status">
+                Your trip details are filled in. Check them, then add where we should send your options.
+              </p>
+            )}
             <div className="segmented" role="tablist" aria-label="Trip type">
               {tripTabs.map(({ id, label }) => (
                 <button
@@ -236,8 +256,8 @@ export default function FlightBooking() {
                 </button>
               ))}
             </div>
-            <ActiveForm />
-          </Reveal>
+            <ActiveForm trip={trip} />
+          </div>
 
           <Reveal className="aside-card" delay={120}>
             <h3>Your personal travel team</h3>

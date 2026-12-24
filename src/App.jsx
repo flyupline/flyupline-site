@@ -9,6 +9,7 @@ import Contact from './pages/Contact.jsx'
 import PrivacyPolicy from './pages/PrivacyPolicy.jsx'
 import TermsConditions from './pages/TermsConditions.jsx'
 import NotFound from './pages/NotFound.jsx'
+import StickyCta from './components/StickyCta.jsx'
 
 // Admin + customer-quote code (and Supabase) load only on their own routes,
 // keeping the marketing pages lean.
@@ -35,10 +36,10 @@ function App() {
   const bare = pathname.startsWith('/admin') || pathname.startsWith('/quote')
 
   return (
-    <>
+    <div className={bare ? undefined : 'pub'}>
       <ScrollToTop />
       {!bare && <Header />}
-      <main>
+      <main id="main">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
@@ -52,7 +53,8 @@ function App() {
         </Routes>
       </main>
       {!bare && <Footer />}
-    </>
+      {!bare && <StickyCta />}
+    </div>
   )
 }
 

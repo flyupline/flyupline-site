@@ -4,9 +4,9 @@ import { IconSwap } from '../ui/Icons.jsx'
 
 // Self-contained From/To pair with a swap button. Emits via the named inputs
 // (from[] / to[]) so the existing form submission keeps working.
-export default function RouteFields({ required = true }) {
-  const [from, setFrom] = useState('')
-  const [to, setTo] = useState('')
+export default function RouteFields({ required = true, initialFrom = '', initialTo = '' }) {
+  const [from, setFrom] = useState(initialFrom)
+  const [to, setTo] = useState(initialTo)
 
   return (
     <div className="route-fields">

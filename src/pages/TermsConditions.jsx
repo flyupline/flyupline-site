@@ -103,7 +103,7 @@ const sections = [
 
 export default function TermsConditions() {
   usePageMeta(
-    'Terms & Conditions — FlyUp Line',
+    'Terms & Conditions | FlyUp Line',
     'The terms that apply when you request quotes and book flights through FlyUp Line, including payments, cancellations, and customer responsibilities.'
   )
   return (

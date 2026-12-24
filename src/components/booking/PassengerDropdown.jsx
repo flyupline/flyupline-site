@@ -8,8 +8,8 @@ const rows = [
   { key: 'infant', title: 'Infants', inputName: 'infant_quantity', min: 0 },
 ]
 
-export default function PassengerDropdown() {
-  const [counts, setCounts] = useState({ adult: 1, child: 0, infant: 0 })
+export default function PassengerDropdown({ initial }) {
+  const [counts, setCounts] = useState(() => ({ adult: 1, child: 0, infant: 0, ...initial }))
   const { open, wrapProps, triggerProps } = usePopover()
   const id = useId()
 

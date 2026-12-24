@@ -64,7 +64,7 @@ const sections = [
 
 export default function PrivacyPolicy() {
   usePageMeta(
-    'Privacy Policy — FlyUp Line',
+    'Privacy Policy | FlyUp Line',
     'How FlyUp Line collects, uses, and protects your personal information when you request flight quotes and book travel with us.'
   )
   return (

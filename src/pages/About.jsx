@@ -8,7 +8,7 @@ import CtaBand from '../components/home/CtaBand.jsx'
 
 export default function About() {
   usePageMeta(
-    'About Us — FlyUp Line',
+    'About Us | FlyUp Line',
     'FlyUp Line is a trusted travel agency offering airline tickets, holiday packages, and exclusive travel deals with consolidator agreements across major airlines.'
   )
   return (
@@ -18,8 +18,8 @@ export default function About() {
         lead="A travel team built on affordability, convenience, and genuinely personal service."
         bg="/assets/img/innerpage/inner-banner-about-us-bg.jpg"
       />
-      <StatsBar />
       <AboutSection />
+      <StatsBar />
       <HowItWorks />
       <ServicesTabs />
       <CtaBand />
